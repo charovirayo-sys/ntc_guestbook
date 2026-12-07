@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitor Guestbook</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 650px; margin: 40px auto; padding: 0 20px; background: #f9fafb; }
+        .card { background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 24px; }
+        input, textarea { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #1e3a8a; color: white; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; font-size: 15px; }
+        button:hover { background: #1d4ed8; }
+        .errorlist { color: #dc2626; list-style: none; padding: 0; font-size: 14px; }
+        .entry { border-bottom: 1px solid #e5e7eb; padding: 12px 0; }
+        .entry:last-child { border-bottom: none; }
+        .meta { font-size: 12px; color: #6b7280; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Sign Our Guestbook</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Post Entry</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Recent Entries</h3>
+        {% for entry in entries %}
+            <div class="entry">
+                <strong>{{ entry.name }}</strong>
+                <span class="meta"> • {{ entry.created_at|date:"M d, Y H:i" }}</span>
+                <p>{{ entry.message }}</p>
+            </div>
+        {% empty %}
+            <p>No entries yet. Be the first to sign!</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
