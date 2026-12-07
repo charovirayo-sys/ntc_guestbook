@@ -60,5 +60,3 @@ If you used port `8001`, visit `http://127.0.0.1:8001/` instead.
 
 - **Name:** Charo
 - **GitHub Repository:** [charovirayo-sys/ntc_guestbook](https://github.com/charovirayo-sys/ntc_guestbook)
-
-
