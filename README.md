@@ -61,12 +61,4 @@ If you used port `8001`, visit `http://127.0.0.1:8001/` instead.
 - **Name:** Charo
 - **GitHub Repository:** [charovirayo-sys/ntc_guestbook](https://github.com/charovirayo-sys/ntc_guestbook)
 
-## Push to GitHub
 
-After updating the README file, use these commands in PowerShell to save and upload your changes to GitHub:
-
-```powershell
-git add README.md
-git commit -m "Update project README"
-git push
-```
